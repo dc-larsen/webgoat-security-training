@@ -1,0 +1,29 @@
+== Search Box Reflected XSS
+
+A common location for reflected XSS vulnerabilities is search functionality. When a user searches for something, the application often displays the search term back to the user: "You searched for: X". If this reflection is not properly encoded, an attacker can inject malicious scripts.
+
+=== The Vulnerability
+
+Consider this vulnerable code pattern:
+
+[source,java]
+----
+String searchTerm = request.getParameter("q");
+response.getWriter().write("You searched for: " + searchTerm);
+----
+
+The search term is concatenated directly into the HTML response without any encoding or sanitization.
+
+=== Real-World Impact
+
+Search-based XSS is dangerous because:
+
+* URLs with malicious payloads can be shared via email, social media, or embedded in other sites
+* Users trust search functionality on legitimate websites
+* The payload executes in the context of the vulnerable domain
+
+=== Your Task
+
+The search box below reflects your search query in the results. Exploit this vulnerability by injecting JavaScript that will execute when the page renders.
+
+*Goal:* Make the search results page execute a `<script>alert('XSS')</script>` or similar JavaScript payload.
